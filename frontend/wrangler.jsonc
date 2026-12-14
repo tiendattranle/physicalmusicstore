@@ -2,7 +2,7 @@
   "name": "physicalmusicstore",
   "compatibility_date": "2026-12-15",
   "assets": {
-    "directory": "./dist/physicalmusicstore/browser",
+    "directory": "./frontend/dist/physicalmusicstore/browser",
     "not_found_handling": "single-page-application"
   }
 }
