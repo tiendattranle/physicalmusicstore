@@ -1,0 +1,41 @@
+<div class="m-4 p-4 glass z-0 flex flex-col">
+    @if (link) {
+        <a
+            [routerLink]="link"
+        >
+            <span class="flex items-center h-16 mx-2 text-3xl font-bold font-audiowide">
+                {{ title }}
+            </span>
+        </a>
+    }
+    @else {
+        <div class="flex items-center">
+            <back-button />
+            <span class="flex items-center h-12 mx-2 text-3xl font-bold font-audiowide">
+                {{ title }}
+            </span>
+        </div>
+    }
+    <pagination
+        class="w-[100%]"
+        [totalRecords]="maxLength ?? totalRecords"
+        [sizeEach]="size"
+        (sizeEachChange)="size = $event; updateSize()"
+        [(page)]="page"
+        (pageChange)="jumpToPage($event)"
+        [sideButtons]="false"
+    >
+        <div class="w-[100%] grid grid-cols-4 gap-12 p-10">
+            @if (products) {
+                @for (product of products; track $index) {
+                    <product-card
+                        [product]="product"
+                    />
+                }
+            }
+            @else {
+                <span>Loading...</span>
+            }
+        </div>
+    </pagination>
+</div>

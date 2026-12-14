@@ -1,0 +1,1 @@
+api generator: npx openapi-generator-cli generate -i http://localhost:8080/v3/api-docs -g typescript-angular -o src/app/core/api

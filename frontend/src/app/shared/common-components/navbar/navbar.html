@@ -1,0 +1,39 @@
+<div class="p-2 rounded-none! border-0! h-20 w-full bg-transparent flex justify-center items-center fixed flex-wrap border-0 z-99">
+    <p-toolbar class="glass items-center py-4 px-10 w-[95%] flex fixed flex-wrap !rounded-full shadow-lg shadow-5">
+        <ng-template #start>
+            <div class="flex items-center gap-1">
+                <i class="pi pi-prime text-xl" style="color: var(--p-primary-400)"></i>
+                <span class="font-bold text-lg ml-2 line-clamp-1" style="color: var(--p-surface-0)">Brand</span>
+            </div>
+            <div class="ml-6 flex flex-wrap gap-1">
+                <div class="relative">
+                    <button
+                        pButton
+                        (mouseenter)="categoryMenu.show($event)"
+                        variant="text"
+                        size="small"
+                        class="text-surface-0! hover:bg-surface-700!"
+                    >
+                        Categories
+                    </button>
+                    <p-tieredmenu
+                        #categoryMenu
+                        [model]="items"
+                        [popup]="true"
+                        class="absolute top-0 left-0"
+                    >
+                    </p-tieredmenu>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template #end>
+            <!-- <div class="flex items-center gap-2">
+                <button pButton variant="text" size="small" iconOnly aria-label="Search" class="text-surface-0! hover:bg-surface-700!">
+                    <svg class="!text-white" data-p-icon="search" width="20" height="20"></svg>
+                </button>
+                <button pButton severity="contrast" size="small">Get Started</button>
+                <!-- <p-avatar image="https://primefaces.org/cdn/primevue/images/avatar/amyelsner.png" shape="circle" /> -->
+            <!-- </div> --> -->
+        </ng-template>
+    </p-toolbar>
+</div>

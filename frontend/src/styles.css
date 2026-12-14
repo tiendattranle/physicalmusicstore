@@ -1,0 +1,118 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import "tailwindcss";
+
+html {
+  scrollbar-gutter: stable;
+}
+
+@theme {
+    --color-primary: #2c2c2c;
+    --color-secondary: #af613b;
+    --font-doto: "Doto", sans-serif;
+    --font-audiowide: "Audiowide", sans-serif;
+    --font-orbitron: "Orbitron", sans-serif;
+}
+
+@layer base {
+    body {
+        @apply text-white;
+    }
+}
+
+.custom-bg {
+    background: linear-gradient(
+    to bottom right,
+    #76382b,
+    var(--color-secondary),
+    #d1a47b
+  );
+}
+
+.glass {
+    background: rgb(from var(--color-primary) r g b / 0.1) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 12px !important;
+}
+
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    background: rgb(from var(--color-primary) r g b / 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    transform: scale(1.05);
+}
+
+.p-button {
+    background: rgb(from var(--color-primary) r g b / 0.1) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.3) !important;
+    @apply !rounded-full;
+}
+.p-button:hover {
+    background-color: rgb(from var(--color-primary) r g b / 0.2) !important;
+}
+
+.p-tieredmenu {
+    color: white !important;
+    position: absolute !important;
+    inset-inline-start: 0px !important;
+    margin-top: 0px !important;
+    top: 40px !important;
+    background: rgb(from var(--color-primary) r g b / 0.1) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 12px !important;
+    @apply border-r-0! border-b-0!;
+}
+
+.p-tieredmenu-item-content:hover {
+    color: white !important;
+    background: rgb(from var(--color-primary) r g b / 0.3) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.3) !important;
+    @apply rounded-full! mx-2 border-r-0! border-b-0!;
+}
+
+.p-tieredmenu-item li {
+    @apply m-2;
+}
+
+.p-tieredmenu ul,
+.p-tieredmenu li,
+.p-tieredmenu-item,
+.p-tieredmenu-root-list {
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+}
+
+.p-tieredmenu a {
+    color: white !important;
+}
+
+.p-tieredmenu-start {
+    position: absolute;
+
+}

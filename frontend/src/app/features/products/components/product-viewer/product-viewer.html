@@ -1,0 +1,37 @@
+<div
+    class="mx-auto w-[80%] m-8 p-4 glass z-0 flex flex-col relative"
+    [ngClass]="{ 'h-18': !product }"
+>
+    <back-button class="absolute" />
+    <div class="flex">
+        @if (product) {
+            <div class="w-[50%] p-3 mt-12">
+                <img
+                    [src]="imageService.getApiPath(product.imageUrl)"
+                    [alt]="product.name"
+                    class="rounded-lg!"
+                />
+            </div>
+            <div class="flex flex-col w-[50%] mx-8 my-12 gap-3">
+                <span class="text-4xl font-bold w-[80%] font-audiowide">
+                    {{ product.name }}
+                </span>
+                <span class="text-xl font-orbitron">
+                    {{ product.price | restylePrice }}
+                </span>
+                @if ((product.stock || 0) > 0) {
+                    <quantity-selector
+                        [cartButton]="true"
+                        (submitQuantity)="submitQuantity()"
+                    />
+                }
+                <p class="text-lg whitespace-pre-line font-doto">
+                    {{ product.description }}
+                </p>
+            </div>
+        }
+    </div>
+</div>
+<!-- <div class="grid grid-col-4">
+    
+</div> -->

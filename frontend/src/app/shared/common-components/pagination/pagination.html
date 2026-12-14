@@ -1,0 +1,115 @@
+<div class="w-full">
+    <div class="flex">
+        <div
+            class="flex items-center justify-center w-[5%]"
+            *ngIf="sideButtons"
+        >
+            <a
+                class="cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full!"
+                (click)="changePage(page - 1)"
+            >
+                <svg lucideIcon="arrow-left" size="24"></svg>
+            </a>
+        </div>
+
+        <ng-content></ng-content>
+
+        <div
+            class="flex items-center justify-center w-[5%]"
+            *ngIf="sideButtons"
+        >
+            <a
+                class="cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full!"
+                (click)="changePage(page + 1)"
+            >
+                <svg lucideIcon="arrow-right" size="24"></svg>
+            </a>
+        </div>
+    </div>
+    <div class="w-full flex gap-2"> 
+        <!-- <p-select
+            [options]="options"
+            [(ngModel)]="sizeEach"
+            class="w-8 ml-auto"
+        /> -->
+        <div class="w-full flex ml-auto gap-1">
+            <div
+                class="flex items-center justify-center w-8 aspect-square"
+                *ngIf="page > 1"
+            >
+                <button
+                    pButton
+                    (click)="changePage(1)"
+                    class="cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full! glass"
+                >
+                    <span>1</span>
+                </button>
+            </div>
+            <div
+                class="flex items-center justify-center w-8 aspect-square"
+                *ngIf="page > 3 && page !== 1"
+            >
+                <div
+                    class="flex items-center justify-center w-[80%] aspect-square rounded-full!"
+                >
+                    <span>...</span>
+                </div>
+            </div>
+            <div
+                class="flex items-center justify-center w-8 aspect-square"
+                *ngIf="page > 2"
+            >
+                <button
+                    pButton
+                    (click)="changePage(page - 1)"
+                    class="cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full! glass"
+                >
+                    <span>{{ page - 1 }}</span>
+                </button>
+            </div>
+            <div class="flex items-center justify-center w-8 aspect-square">
+                <button
+                    pButton
+                    (click)="changePage(page)"
+                    class="bg-primary! cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full! glass!"
+                >
+                    <span>{{ page }}</span>
+                </button>
+            </div>
+            <div
+                class="flex items-center justify-center w-8 aspect-square"
+                *ngIf="page + 1 < totalPages"
+            >
+                <button
+                    pButton
+                    (click)="changePage(page + 1)"
+                    class="cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full! glass"
+                >
+                    <span>{{ page + 1 }}</span>
+                </button>
+            </div>
+            <div
+                class="flex items-center justify-center w-8 aspect-square"
+                *ngIf="page + 2 < totalPages"
+            >
+                <div
+                    class="flex items-center justify-center w-[80%] aspect-square card rounded-full!"
+                >
+                    <span>...</span>
+                </div>
+            </div>
+            <div
+                class="flex items-center justify-center w-8 aspect-square"
+                *ngIf="totalPages > 1 && page !== totalPages" 
+            >
+                <button
+                    pButton
+                    (click)="changePage(totalPages)"
+                    class="cursor-pointer flex items-center justify-center w-[80%] aspect-square card rounded-full! glass"
+                >
+                    <span>{{ totalPages }}</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

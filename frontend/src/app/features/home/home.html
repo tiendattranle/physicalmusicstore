@@ -1,0 +1,24 @@
+<div class="flex flex-col m-4">
+    <product-box
+        title="Shop all products"
+        [category]="ProductCategories.All"
+        [maxLength]="8"
+        [size]="4"
+        link="/product/category"
+    />
+    <product-box
+        title="Shop CDs"
+        [category]="ProductCategories.CDs"
+        [maxLength]="8"
+        [size]="4"
+        link="/product/category/cd"
+    />
+    <product-box
+        title="Shop Vinyls"
+        [category]="ProductCategories.Vinyls"
+        [maxLength]="8"
+        [size]="4"
+        link="/product/category/vinyl"
+    />
+</div>
+

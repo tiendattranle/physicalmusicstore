@@ -1,0 +1,8 @@
+.custom-bg {
+    background: linear-gradient(
+    to bottom right,
+    #d1a47b,
+    var(--color-secondary),
+    #76382b
+  );
+}
